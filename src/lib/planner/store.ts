@@ -53,6 +53,8 @@ function load(): PlannerState {
   return state;
 }
 
+export const getState = () => load();
+
 export function setState(fn: (s: PlannerState) => PlannerState) {
   state = fn(load());
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* storage full */ }

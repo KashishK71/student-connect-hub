@@ -7,6 +7,7 @@ import { Bar, GeneratingOverlay, PriorityBadge, SessionRow, SubjectIcon } from "
 import { actions, usePlanner } from "@/lib/planner/store";
 import { buildWorkItems, daysUntil, fmtDur, insights, overallPrep, todayStr } from "@/lib/planner/engine";
 import { toast } from "sonner";
+import { BADGES, unlocked } from "@/lib/planner/badges";
 
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
@@ -130,6 +131,32 @@ function Dashboard() {
                   <div className="text-right"><p className="font-display text-xl font-bold">{daysUntil(x.examDate)}</p><p className="text-[10px] uppercase text-muted-foreground">days</p></div>
                 </div>
               )) : <p className="text-sm text-muted-foreground">No upcoming exams.</p>}
+            </div>
+          </section>
+
+          <section className="surface p-5">
+            <div className="flex items-center justify-between">
+              <h2 className="text-lg font-bold">Streak & badges</h2>
+              <span className="text-xs text-muted-foreground">{unlocked(s).length}/{BADGES.length} unlocked</span>
+            </div>
+            <div className="mt-3 flex items-center gap-3 rounded-xl bg-muted p-3">
+              <span className="text-3xl">🔥</span>
+              <div className="flex-1">
+                <p className="font-display text-xl font-bold">{s.streak}-day streak</p>
+                <p className="text-xs text-muted-foreground">{s.lastStudyDate === t ? "You've studied today — streak safe!" : "Complete a session today to keep it going."}</p>
+              </div>
+            </div>
+            <div className="mt-3 grid grid-cols-4 gap-2">
+              {BADGES.map((b) => {
+                const v = Math.min(b.goal, b.value(s)), ok = v >= b.goal;
+                return (
+                  <div key={b.id} title={`${b.name}: ${b.desc}`} className={`flex flex-col items-center rounded-xl border p-2 text-center ${ok ? "border-primary/40 bg-primary/5" : "opacity-50 grayscale"}`}>
+                    <span className="text-2xl">{b.emoji}</span>
+                    <span className="mt-1 text-[10px] font-semibold leading-tight">{b.name}</span>
+                    {!ok && <Bar value={(v / b.goal) * 100} className="mt-1 h-1" />}
+                  </div>
+                );
+              })}
             </div>
           </section>
 
