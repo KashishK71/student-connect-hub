@@ -8,3 +8,4 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+- tsconfig keeps noUncheckedIndexedAccess/exactOptionalPropertyTypes off: planner code relies on indexed reads and optional props passed as possibly-undefined.
