@@ -3,7 +3,8 @@ import { Check, X, Coffee, Sparkles, Undo2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { fmtTime, type Level } from "@/lib/planner/engine";
 import type { Session, Subject } from "@/lib/planner/types";
-import { actions } from "@/lib/planner/store";
+import { actions, getState } from "@/lib/planner/store";
+import { unlocked } from "@/lib/planner/badges";
 import { toast } from "sonner";
 
 export const subjectColor = (s?: Subject) => `var(--${s?.color ?? "chart-1"})`;
@@ -80,7 +81,13 @@ export function SessionRow({ s, subject, interactive = true }: { s: Session; sub
             <>
               <button aria-label="Mark missed" onClick={() => { actions.setSession(s.id, "missed"); toast("Session marked missed", { description: "Tap “Re-plan” to redistribute the work." }); }}
                 className="rounded-lg p-2 text-muted-foreground transition hover:bg-destructive/10 hover:text-destructive"><X className="size-4" /></button>
-              <button aria-label="Mark complete" onClick={() => { actions.setSession(s.id, "done"); toast.success(`+${s.end - s.start} XP`, { description: "Progress and preparation updated." }); }}
+              <button aria-label="Mark complete" onClick={() => {
+                const before = new Set(unlocked(getState()).map((b) => b.id));
+                actions.setSession(s.id, "done");
+                const st = getState();
+                toast.success(`+${s.end - s.start} XP · 🔥 ${st.streak}-day streak`, { description: "Progress and preparation updated." });
+                unlocked(st).filter((b) => !before.has(b.id)).forEach((b) => toast(`${b.emoji} Badge unlocked: ${b.name}`, { description: b.desc }));
+              }}
                 className="rounded-lg border p-2 text-muted-foreground transition hover:border-low hover:bg-low/10 hover:text-low"><Check className="size-4" /></button>
             </>
           ) : done ? (
