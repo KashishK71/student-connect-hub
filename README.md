@@ -1,6 +1,6 @@
 # Student Connect Hub
 
-Make a website for this...and make the student user interactive interface...
+AI-powered study planner that builds an adaptive, explainable timetable from your subjects, deadlines, and exams.
 
 This project was built with [Lovable](https://lovable.dev).
 
