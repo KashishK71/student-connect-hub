@@ -18,6 +18,8 @@ export const Route = createFileRoute("/subjects")({
       { name: "description", content: "Manage subjects, preparation levels, exam dates and topics." },
       { property: "og:title", content: "My Subjects — AI Study Planner" },
       { property: "og:description", content: "Track preparation and topics for every subject." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Subjects,

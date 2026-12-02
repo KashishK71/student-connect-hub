@@ -1,9 +1,16 @@
 import { useSyncExternalStore } from "react";
 import { DEFAULT_WEIGHTS, addDays, buildWorkItems, planDay, todayStr } from "./engine";
-import type { PlannerState, Session, Subject, Task } from "./types";
+import type { PlannerState, ReminderSettings, Session, Subject, Task } from "./types";
 
 const KEY = "ai-study-planner:v1";
 export const uid = () => Math.random().toString(36).slice(2, 10);
+
+export const DEFAULT_REMINDERS: ReminderSettings = {
+  email: false,
+  push: false,
+  calendar: false,
+  minutesBefore: 10,
+};
 
 export function demoState(): PlannerState {
   const t = todayStr();
@@ -32,7 +39,7 @@ export function demoState(): PlannerState {
   const base: PlannerState = {
     name: "Alex", onboarded: true, theme: "light", subjects, tasks,
     availability: [[10, 14], [18, 22], [18, 22], [18, 22], [18, 22], [18, 22], [10, 14]],
-    weights: DEFAULT_WEIGHTS, sessionMin: 50, breakMin: 10, plans: {}, history, streak: 7, lastStudyDate: addDays(t, -1), xp: 1240,
+    weights: DEFAULT_WEIGHTS, sessionMin: 50, breakMin: 10, reminders: { ...DEFAULT_REMINDERS }, plans: {}, history, streak: 7, lastStudyDate: addDays(t, -1), xp: 1240,
   };
   base.plans[t] = planDay(base, t, buildWorkItems(base));
   return base;
@@ -46,7 +53,12 @@ function load(): PlannerState {
   if (state) return state;
   try {
     const raw = localStorage.getItem(KEY);
-    state = raw ? (JSON.parse(raw) as PlannerState) : demoState();
+    if (raw) {
+      const saved = JSON.parse(raw) as PlannerState;
+      state = { ...saved, reminders: { ...DEFAULT_REMINDERS, ...saved.reminders } };
+    } else {
+      state = demoState();
+    }
   } catch {
     state = demoState();
   }
@@ -74,6 +86,12 @@ export function usePlanner() {
 export const actions = {
   reset: () => setState(() => demoState()),
   startFresh: (name: string) => setState((s) => ({ ...demoState(), name, subjects: [], tasks: [], plans: {}, history: {}, streak: 0, xp: 0, theme: s.theme, onboarded: false })),
+  clearData: () => {
+    const empty = demoState();
+    state = { ...empty, name: "", onboarded: false, subjects: [], tasks: [], plans: {}, history: {}, streak: 0, xp: 0, reminders: { ...DEFAULT_REMINDERS } };
+    try { localStorage.removeItem(KEY); } catch { /* storage unavailable */ }
+    listeners.forEach((l) => l());
+  },
   toggleTheme: () => setState((s) => ({ ...s, theme: s.theme === "dark" ? "light" : "dark" })),
   update: (patch: Partial<PlannerState>) => setState((s) => ({ ...s, ...patch })),
   upsertSubject: (sub: Subject) => setState((s) => ({ ...s, subjects: s.subjects.some((x) => x.id === sub.id) ? s.subjects.map((x) => (x.id === sub.id ? sub : x)) : [...s.subjects, sub] })),

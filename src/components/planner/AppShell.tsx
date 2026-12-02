@@ -1,5 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { LayoutDashboard, BookOpen, ListChecks, CalendarDays, BarChart3, Settings, Moon, Sun, Sparkles } from "lucide-react";
+import { LayoutDashboard, BookOpen, ListChecks, CalendarDays, BarChart3, Settings, Moon, Sun, Sparkles, Menu } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { actions, usePlanner } from "@/lib/planner/store";
 
 const NAV = [
@@ -25,9 +27,9 @@ export function Logo() {
 export function ThemeToggle() {
   const s = usePlanner();
   return (
-    <button onClick={actions.toggleTheme} aria-label="Toggle dark mode" className="rounded-lg border p-2 text-muted-foreground transition hover:bg-muted hover:text-foreground">
+    <Button variant="outline" size="icon" onClick={actions.toggleTheme} aria-label="Toggle dark mode" className="size-11">
       {s.theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
-    </button>
+    </Button>
   );
 }
 
@@ -56,11 +58,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       </aside>
 
-      <header className="sticky top-0 z-30 flex items-center justify-between border-b bg-background/85 px-4 py-3 backdrop-blur lg:hidden">
+      <header className="sticky top-0 z-30 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b bg-background/85 px-4 py-3 backdrop-blur lg:hidden">
         <Logo />
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Link to="/settings" className="flex size-8 items-center justify-center rounded-full bg-gradient-primary text-sm font-bold text-primary-foreground">{s.name.charAt(0)}</Link>
+          <Sheet>
+            <SheetTrigger asChild><Button variant="outline" size="icon" className="size-11" aria-label="Open navigation menu"><Menu className="size-5" /></Button></SheetTrigger>
+            <SheetContent side="left" className="w-[min(88vw,320px)] p-5">
+              <SheetHeader className="text-left"><SheetTitle><Logo /></SheetTitle></SheetHeader>
+              <nav className="mt-6 flex flex-col gap-1">
+                {NAV.map(({ to, label, icon: Icon }) => (
+                  <Link key={to} to={to} className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground transition hover:bg-sidebar-accent hover:text-sidebar-accent-foreground" activeProps={{ className: "bg-sidebar-accent text-sidebar-accent-foreground" }}>
+                    <Icon className="size-4" /> {label}
+                  </Link>
+                ))}
+              </nav>
+              <div className="mt-8 border-t pt-4 text-sm text-muted-foreground">{s.name} · Level {lvl}</div>
+            </SheetContent>
+          </Sheet>
         </div>
       </header>
 
@@ -70,7 +85,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t bg-background/95 backdrop-blur lg:hidden">
         {NAV.slice(0, 5).map(({ to, label, icon: Icon }) => (
-          <Link key={to} to={to} className="flex flex-col items-center gap-1 py-2.5 text-[11px] font-medium text-muted-foreground" activeProps={{ className: "text-primary" }}>
+          <Link key={to} to={to} className="flex min-h-11 flex-col items-center justify-center gap-1 py-1.5 text-[11px] font-medium text-muted-foreground" activeProps={{ className: "text-primary" }}>
             <Icon className="size-5" /> {label}
           </Link>
         ))}

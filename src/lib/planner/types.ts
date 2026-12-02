@@ -45,6 +45,13 @@ export interface Session {
 
 export interface Weights { proximity: number; weakness: number; importance: number; effort: number }
 
+export interface ReminderSettings {
+  email: boolean;
+  push: boolean;
+  calendar: boolean;
+  minutesBefore: number;
+}
+
 export interface PlannerState {
   name: string;
   onboarded: boolean;
@@ -55,6 +62,7 @@ export interface PlannerState {
   weights: Weights;
   sessionMin: number;
   breakMin: number;
+  reminders: ReminderSettings;
   plans: Record<string, Session[]>;
   history: Record<string, number>; // date -> minutes studied
   streak: number;

@@ -17,6 +17,8 @@ export const Route = createFileRoute("/onboarding")({
       { name: "description", content: "Add your subjects, exams, preparation and availability to generate your AI study plan." },
       { property: "og:title", content: "Get started — AI Study Planner" },
       { property: "og:description", content: "Set up your subjects and get a personalised study plan in a minute." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Onboarding,

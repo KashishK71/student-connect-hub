@@ -9,3 +9,4 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 - tsconfig keeps noUncheckedIndexedAccess/exactOptionalPropertyTypes off: planner code relies on indexed reads and optional props passed as possibly-undefined.
+- Keep shared scheduled-session interactions in planner components and public marketing sections in the home route so the student workflow and public content stay independently usable.

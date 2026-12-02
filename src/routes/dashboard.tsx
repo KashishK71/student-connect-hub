@@ -16,6 +16,8 @@ export const Route = createFileRoute("/dashboard")({
       { name: "description", content: "Today's AI study plan, priorities, exam countdowns and insights." },
       { property: "og:title", content: "Dashboard — AI Study Planner" },
       { property: "og:description", content: "Your personalised study dashboard." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Dashboard,

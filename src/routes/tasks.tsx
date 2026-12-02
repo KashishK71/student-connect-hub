@@ -19,6 +19,8 @@ export const Route = createFileRoute("/tasks")({
       { name: "description", content: "Assignments, revision, practice and mock tests ranked by AI priority." },
       { property: "og:title", content: "Tasks — AI Study Planner" },
       { property: "og:description", content: "All your academic tasks, prioritised." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Tasks,

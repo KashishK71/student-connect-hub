@@ -6,6 +6,8 @@ import type { Session, Subject } from "@/lib/planner/types";
 import { actions, getState } from "@/lib/planner/store";
 import { unlocked } from "@/lib/planner/badges";
 import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { FocusTimer } from "@/components/planner/FocusTimer";
 
 export const subjectColor = (s?: Subject) => `var(--${s?.color ?? "chart-1"})`;
 
@@ -59,6 +61,7 @@ export function PageHeader({ title, sub, children }: { title: string; sub?: stri
 }
 
 export function SessionRow({ s, subject, interactive = true }: { s: Session; subject?: Subject; interactive?: boolean }) {
+  const [focusOpen, setFocusOpen] = useState(false);
   if (s.kind === "break")
     return (
       <div className="flex items-center gap-3 px-3 py-1.5 text-xs text-muted-foreground">
@@ -75,6 +78,7 @@ export function SessionRow({ s, subject, interactive = true }: { s: Session; sub
           {fmtTime(s.start)} – {fmtTime(s.end)} · {s.end - s.start} min {missed && <span className="font-semibold text-destructive">· Missed</span>}
         </p>
       </div>
+      {s.status === "pending" && <Button variant="outline" className="min-h-11 shrink-0" onClick={() => setFocusOpen(true)}><Sparkles className="size-4" /> Focus</Button>}
       {interactive && (
         <div className="flex items-center gap-1">
           {s.status === "pending" ? (
@@ -97,6 +101,7 @@ export function SessionRow({ s, subject, interactive = true }: { s: Session; sub
           )}
         </div>
       )}
+      <FocusTimer open={focusOpen} onOpenChange={setFocusOpen} sessionName={s.label} />
     </div>
   );
 }

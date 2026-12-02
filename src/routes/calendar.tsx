@@ -12,6 +12,8 @@ export const Route = createFileRoute("/calendar")({
       { name: "description", content: "Your AI-generated study schedule for the week ahead." },
       { property: "og:title", content: "Weekly Calendar — AI Study Planner" },
       { property: "og:description", content: "See the whole week's study plan at a glance." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: CalendarPage,

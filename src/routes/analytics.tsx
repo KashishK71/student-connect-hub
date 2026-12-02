@@ -12,6 +12,8 @@ export const Route = createFileRoute("/analytics")({
       { name: "description", content: "Study hours, preparation by subject and streak analytics." },
       { property: "og:title", content: "Analytics — AI Study Planner" },
       { property: "og:description", content: "Understand how your study time is paying off." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Analytics,
